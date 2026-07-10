@@ -123,7 +123,7 @@ const C3_CUES: Cue[] = [
   // RISER 10s → crava exatamente na COROA do Lenda (t4.s+65 = C3(740))
   { f: C3(438), s: 'riser', v: 0.3 },
   { f: C3(557), s: 'whoosh-short', v: 0.5 }, // zoom ao encontro da frase (hold ~3s)
-  // DROP DE VERDADE na entrada do card "Tier Lenda · Flavio Mendes":
+  // DROP DE VERDADE na entrada do card "Tier Lenda · Flavio Reis":
   // bass-1 (ataque) + bass-2 (corpo) empilhados = o drop pedido pelo diretor
   { f: C3(675), s: 'impact-bass-1', v: 0.9 },
   { f: C3(675), s: 'impact-bass-2', v: 0.85 },

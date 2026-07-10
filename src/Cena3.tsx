@@ -12,7 +12,7 @@ import { EASE } from './design/motion';
    TAKE 1 (0-175)   BRIDGE — title "Equipe Técnica" + frase ANTES do clique (Drop m55) → reveal dashboard
    TAKE 2 (175-300) EQUIPE — KPIs (esq) + grid de cards autênticos do portal (dir)
    TAKE 3 (300-465) A FÓRMULA — anel dos 7 pesos → frase embaixo → espera 1,5s → zoom nela
-   TAKE 4 (465-575) O LENDA — Flavio Mendes coroado
+   TAKE 4 (465-575) O LENDA — Flavio Reis coroado
    ============================================================ */
 
 const CRITERIA = [
@@ -35,7 +35,7 @@ const TIER = {
 };
 
 const TEAM = [
-  { name: 'Flavio Mendes', mat: 'flavio.m.dmais', code: 'FM', nota: 99, tier: 'lenda', estoque: 142, delta: 2.1 },
+  { name: 'Flavio Reis', mat: 'flavio.m.dmais', code: 'FM', nota: 99, tier: 'lenda', estoque: 142, delta: 2.1 },
   { name: 'Ricardo Almeida', mat: 'ricardo.a.dmais', code: 'RA', nota: 96, tier: 'lenda', estoque: 128, delta: 1.4 },
   { name: 'Bruno Carvalho', mat: 'bruno.c.dmais', code: 'BC', nota: 94, tier: 'ouro', estoque: 115, delta: 0.8 },
   { name: 'Diego Martins', mat: 'diego.m.dmais', code: 'DM', nota: 92, tier: 'ouro', estoque: 108, delta: -0.3 },
@@ -352,7 +352,7 @@ export const Cena3_Excelencia: React.FC = () => {
             <div style={{ position: 'absolute', top: 0, left: '15%', width: '70%', height: '2px', background: 'linear-gradient(90deg, transparent, #f97316, transparent)' }} />
             <div style={{ fontSize: '12px', fontWeight: 800, color: '#f97316', letterSpacing: '0.3em', textTransform: 'uppercase' }}>★ Tier Lenda</div>
             <div style={{ margin: '22px auto 16px', width: '92px', height: '92px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '34px', fontWeight: 900, color: '#fff', background: 'linear-gradient(135deg, #f97316, #e11d48)', border: '2px solid rgba(255,255,255,0.25)', boxShadow: '0 0 40px rgba(249,115,22,0.6)' }}>FM</div>
-            <div style={{ fontSize: '40px', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em' }}>Flavio Mendes</div>
+            <div style={{ fontSize: '40px', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em' }}>Flavio Reis</div>
             <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', marginTop: '4px' }}>Técnico Especialista · Dmais Portal</div>
             <div style={{ marginTop: '30px', display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '8px' }}>
               <span style={{ fontSize: '13px', fontWeight: 700, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>Nota Geral</span>
