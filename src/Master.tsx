@@ -13,21 +13,21 @@ import { COLOR } from './design/tokens';
 import { fonts } from './design/fonts';
 import { Embers } from './anim';
 
-/* CAPA — frame 0 do vídeo (vira thumbnail no WhatsApp/YouTube).
+/* CAPA — frame 0 do vídeo (vira thumbnail no LinkedIn/WhatsApp/YouTube).
+   Gancho do post: "O problema nunca foi a falta de dados." — o vídeo é a resposta.
    Texto 100% visível desde o frame 0; só um drift sutil de escala + brasas. */
 const Cover: React.FC = () => {
   const frame = useCurrentFrame();
-  const drift = interpolate(frame, [0, 45], [1, 1.03], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const drift = interpolate(frame, [0, 75], [1, 1.035], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ backgroundColor: '#050408', justifyContent: 'center', alignItems: 'center', fontFamily: fonts.inter }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle 700px at 50% 55%, rgba(249,115,22,0.10), transparent 65%)' }} />
-      <Embers frame={frame + 40} intensity={0.12} count={6} />
+      {/* minimalista: preto puro, sem brasas, sem glow; laranja em UM único átomo (a seta) */}
       <div style={{ textAlign: 'center', transform: `scale(${drift})` }}>
-        <div style={{ fontSize: 72, fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', textShadow: '0 0 60px rgba(249,115,22,0.25)' }}>
-          Ludson Correa
+        <div style={{ fontSize: 72, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.14, color: 'rgba(255,255,255,0.96)' }}>
+          O problema nunca foi<br />a falta de dados.
         </div>
-        <div style={{ marginTop: 24, fontSize: 16, fontWeight: 600, letterSpacing: '0.42em', textTransform: 'uppercase', color: COLOR.ink2, fontFamily: fonts.mono }}>
-          um projeto palmbook
+        <div style={{ marginTop: 42, fontSize: 15, fontWeight: 600, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.44)', fontFamily: fonts.mono }}>
+          Metodologia Palmbook <span style={{ color: COLOR.brand }}>→</span> Portal DMAIS
         </div>
       </div>
     </AbsoluteFill>
@@ -36,14 +36,14 @@ const Cover: React.FC = () => {
 
 /* Composição master — capa + 4 cenas com transições.
    CAPA → fade → C1 → fade → C2 → corte seco (match cut) → C3 → slide → C4.
-   Offsets (para o SoundLayer): C1=33 · C2=313 · C3=737 · C4=1313 · total 2248. */
+   Offsets (para o SoundLayer): C1=63 · C2=343 · C3=767 · C4=1674 · total 2654. */
 export const Master: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#0b0a0d' }}>
       <TransitionSeries
         layout={"none"}>
-        {/* CAPA (45f) */}
-        <TransitionSeries.Sequence durationInFrames={45}>
+        {/* CAPA (75f — headline de 7 palavras precisa de ~2,5s) */}
+        <TransitionSeries.Sequence durationInFrames={75}>
           <Cover />
         </TransitionSeries.Sequence>
 

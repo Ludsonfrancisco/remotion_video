@@ -5,17 +5,17 @@ import { T4 } from '../cena4/timeline';
 /* ============================================================
    SOUND LAYER — Dmais Portal
    ------------------------------------------------------------
-   Camada de sound design do Master (2.624f @ 30fps ≈ 87,5s).
+   Camada de sound design do Master (2.654f @ 30fps ≈ 88,5s).
    Mapeia SFX proceduralmente sintetizados (public/audio/*.wav)
    aos beats-mestre da capa + 4 cenas.
 
    Offsets-mestre (TransitionSeries sobrepõe as transições):
-     CAPA = 0 (45f)
-     C1 = 45 − 12 (fade)          = 33
-     C2 = 33 + 300 − 20 (fade)    = 313
-     C3 = 313 + 425 − 1 (corte)   = 737
-     C4 = 737 + 931 − 24 (slide)  = 1644
-   Total: 1644 + 980 (C4) = 2624.
+     CAPA = 0 (75f)
+     C1 = 75 − 12 (fade)          = 63
+     C2 = 63 + 300 − 20 (fade)    = 343
+     C3 = 343 + 425 − 1 (corte)   = 767
+     C4 = 767 + 931 − 24 (slide)  = 1674
+   Total: 1674 + 980 (C4) = 2654.
 
    Trilha musical — 3 clipes premium (HeyGen retrieve), um por arco:
      ATO I  (m0000-m0790)  bgm-atoA-v2.wav — groove desde a capa;
@@ -26,7 +26,7 @@ import { T4 } from '../cena4/timeline';
    ============================================================ */
 
 const FPS = 30;
-const MASTER_LEN = 2624;
+const MASTER_LEN = 2654;
 
 /** Ganho-mestre da camada de SFX. Deixa headroom p/ BGM + VO. */
 const MASTER = 0.85;
@@ -60,10 +60,10 @@ const DURF: Record<string, number> = {
 type Cue = { f: number; s: keyof typeof DURF; v?: number };
 
 /* --- helpers de offset-mestre -------------------------------- */
-const C1_START = 33;    // capa 45 − 12 (fade)
-const C2_START = 313;   // 33 + 300 − 20 (fade)
-const C3_START = 737;   // 313 + 425 − 1 (corte seco)
-const C4_START = 1644;  // 737 + 931 − 24 (slide)
+const C1_START = 63;    // capa 75 − 12 (fade)
+const C2_START = 343;   // 63 + 300 − 20 (fade)
+const C3_START = 767;   // 343 + 425 − 1 (corte seco)
+const C4_START = 1674;  // 767 + 931 − 24 (slide)
 const C1 = (n: number) => C1_START + n;
 const C2 = (n: number) => C2_START + n;
 const C3 = (n: number) => C3_START + n;
@@ -184,7 +184,7 @@ export const SoundLayer: React.FC = () => {
           src={S('air-bed')}
           volume={(f) => {
             const base = 0.22 * MASTER;
-            const duck1 = interpolate(f, [718, 726, 735, 741], [1, 0.32, 0.32, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            const duck1 = interpolate(f, [748, 756, 765, 771], [1, 0.32, 0.32, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
             const duck2 = interpolate(f, [C4_START - 6, C4_START + 4, C4_START + T4.REVEAL - 6, C4_START + T4.REVEAL + 8], [1, 0.32, 0.32, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
             return base * duck1 * duck2;
           }}
@@ -220,10 +220,10 @@ export const SoundLayer: React.FC = () => {
            → ~0,5s de SILÊNCIO total → drop do Ato II com o texto da C3. */}
       {/* fade musical de ~1,1s (não corta o groove no meio do compasso) —
            começa a morrer junto com o desfoque final e zera no preto (m724) */}
-      <Sequence from={0} durationInFrames={726} layout="none">
+      <Sequence from={0} durationInFrames={756} layout="none">
         <Audio
           src={staticFile('audio/bgm-atoA-v2.wav')}
-          volume={(f) => interpolate(f, [0, 690, 724], [0.34, 0.34, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
+          volume={(f) => interpolate(f, [0, 720, 754], [0.34, 0.34, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
           loop
         />
       </Sequence>

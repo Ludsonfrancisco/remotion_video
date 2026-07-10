@@ -12,7 +12,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Master"
         component={Master}
-        durationInFrames={2624}
+        durationInFrames={2654}
         fps={30}
         width={1920}
         height={1080}
